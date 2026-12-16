@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mother Divine | माँ आदिशक्ति</title>
+<style>
+    :root {
+      --bg-color: #fdf8f2;
+      --card-bg: #ffffff;
+      --text-main: #2b1810;
+      --text-muted: #6b4c3e;
+      --accent: #b81d24;
+      --accent-gold: #d97706;
+      --border-color: #eedcc8;
+      --header-grad: linear-gradient(135deg, #4a0404 0%, #8b0000 60%, #b81d24 100%);
+      --font-size-base: 18px;
+    }
+    body.dark-mode {
+      --bg-color: #140c0c;
+      --card-bg: #1f1313;
+      --text-main: #f5ebe0;
+      --text-muted: #cbb5a7;
+      --accent: #ef4444;
+      --accent-gold: #f59e0b;
+      --border-color: #3a2222;
+      --header-grad: linear-gradient(135deg, #240202 0%, #4a0404 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Serif Devanagari', serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.85;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    header {
+      background: var(--header-grad);
+      color: #fff8eb;
+      text-align: center;
+      padding: 2.5rem 1.2rem 2.2rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .mantra { font-size: 0.95rem; letter-spacing: 1px; color: #fcd34d; margin-bottom: 0.5rem; }
+    header h1 { font-size: 2.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    header p { font-family: 'Poppins', sans-serif; font-size: 0.95rem; opacity: 0.9; max-width: 650px; margin: 0 auto; }
+    .controls-bar { max-width: 900px; margin: -1.4rem auto 1.5rem; padding: 0 1rem; }
+    .controls-inner {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1 1 240px;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--bg-color);
+      color: var(--text-main);
+    }
+    .filter-buttons, .utility-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    button {
+      cursor: pointer;
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+      color: var(--text-main);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    button.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    main { max-width: 900px; margin: 0 auto 3rem; padding: 0 1rem; }
+    .count-info { font-family: 'Poppins', sans-serif; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; text-align: right; }
+    .bhajan-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .bhajan-card.hidden { display: none; }
+    .badge {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 20px;
+      margin-bottom: 0.6rem;
+      background: rgba(184, 29, 36, 0.1);
+      color: var(--accent);
+    }
+    .badge.ramprasad { background: rgba(217, 119, 6, 0.15); color: var(--accent-gold); }
+    .bhajan-title { font-size: 1.4rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+    .bhajan-subtitle { font-family: 'Poppins', sans-serif; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem; font-style: italic; }
+    .lyrics { font-size: var(--font-size-base); white-space: pre-line; }
+    .note {
+      margin-top: 1.1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border-color);
+      font-family: 'Poppins', 'Noto Serif Devanagari', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--border-color); color: var(--text-muted); font-family: 'Poppins', sans-serif; font-size: 0.85rem; }
+  header {padding-bottom:3.4rem} .lyrics {overflow-wrap:anywhere} button:focus-visible,input:focus-visible {outline:3px solid var(--accent-gold);outline-offset:2px} @media(max-width:600px){header h1{font-size:1.6rem}.bhajan-card{padding:1rem}.bhajan-title{font-size:1.2rem}.controls-inner{padding:.75rem}} nav{position:sticky;top:0;z-index:5;background:#420d20;color:#fff0d5;padding:15px 5%;display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{color:inherit;text-decoration:none;margin-right:14px}nav .brand{font-size:24px;font-weight:bold}nav small{display:block;font-size:10px;letter-spacing:3px} .page,main{max-width:1100px;margin:24px auto;padding:20px} .hero{text-align:center;padding:55px 15px;background:radial-gradient(ellipse at top,#803b38,#240c20 70%);color:#ffe5b0;border-radius:20px;border:1px solid #c69b58}.halo{margin:auto;width:110px;height:110px;border:2px solid #d7ac60;border-radius:50%;display:grid;place-items:center;font-size:65px;box-shadow:0 0 45px #b47740}.hero h1{font-size:clamp(28px,5vw,48px)}.cta{display:inline-block;color:#ffe5b0;border:1px solid #d7ac60;padding:8px 20px;border-radius:8px;text-decoration:none;margin:12px 0}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}.tiles article,.tiles>a{background:var(--card-bg);border:1px solid var(--border-color);padding:22px;border-radius:12px;color:var(--text-main);text-decoration:none}.tiles h2,.tiles h3{color:var(--accent)}.fav{float:right}.controls-bar{margin:15px auto}.page[hidden],main[hidden]{display:none}#jcount{font-size:44px}
+.menus{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.menus details{position:relative}.menus summary{cursor:pointer;color:#ffe4b4}.dropdown{position:absolute;top:100%;left:0;min-width:210px;background:#42182b;border:1px solid #b88b50;border-radius:8px;padding:10px;box-shadow:0 8px 20px #0005}.dropdown a{display:block;padding:7px;margin:0}.dropdown a:hover{background:#703345}.hero-new{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-around;text-align:left;padding:36px;gap:20px;min-height:380px;background:radial-gradient(ellipse at 80% 45%,#6d303a,#240c20 72%)}.mandala{width:min(42%,400px);flex-shrink:0}.mandala svg{width:100%;height:auto}.hero-copy{max-width:560px}.home-tiles a{border-top:3px solid #b88b50}.tile-symbol{font-size:38px;color:#b88b50}.home-tiles p{font-size:15px;color:var(--text-muted)}textarea{display:block;width:100%;padding:12px;background:var(--bg-color);color:var(--text-main);border:1px solid var(--border-color);font:inherit}a{color:var(--accent)}@media(max-width:700px){nav{position:relative}.menus{gap:8px}.dropdown{position:static;min-width:0}.hero-new{flex-direction:column;text-align:center;padding:24px}.mandala{width:65%}.page,main{padding:12px}}
+.devotional-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:0 0 14px}.page > .devotional-art{max-width:720px;margin:12px auto 24px}.hero-new .mandala .devotional-art{margin:0;aspect-ratio:16/9}.home-tiles a .devotional-art{margin-bottom:12px}.home-tiles a{overflow:hidden}
+
+:root{--bg-color:#faf7f0;--card-bg:#fffdf8;--text-main:#392b28;--text-muted:#78665c;--accent:#783344;--accent-gold:#a27b40;--border-color:#e6dbcb}body{font-family: "Noto Serif Devanagari","Kohinoor Devanagari","Mangal",serif}nav{background:#482331;padding:16px 5%;gap:18px;border-bottom:1px solid #a27b40}nav .brand{font-weight:600}.menus summary{color:#f6e9d5}.hero-new{background:#482331;border-radius:10px;min-height:340px;padding:40px;gap:36px;box-shadow:none}.hero h1{font-weight:600;line-height:1.5}.hero-new .mandala .devotional-art{object-fit:contain;border-radius:6px}.cta{border-radius:4px}.tiles{gap:18px}.tiles article,.tiles>a{border-radius:6px;padding:24px;box-shadow:none}.home-tiles a{border-top:1px solid var(--border-color)}.home-tiles a:hover{border-color:var(--accent-gold)}.page > .devotional-art,main > .devotional-art{max-width:420px;margin:18px auto 28px;object-fit:contain;border-radius:6px}.bhajan-card{border-left:2px solid var(--accent-gold);box-shadow:none;border-radius:6px}.page h1,main h1{font-weight:600;color:var(--accent)}.hero h1{color:#fff0d5}.dropdown{background:#482331;border-radius:4px}.badge{border-radius:4px}.controls-inner{box-shadow:none}button{border-radius:5px}body.dark-mode{--accent:#e5b9a7;--accent-gold:#d6b27c} @media(max-width:700px){.hero-new{padding:24px;gap:18px}.mandala{width:85%}.home-tiles{grid-template-columns:1fr 1fr}.tiles>a{padding:15px}}@media(max-width:420px){.home-tiles{grid-template-columns:1fr}}
+
+.hero-new{display:block;text-align:center;min-height:0;padding:clamp(40px,8vw,100px) 20px;background:#482331}.hero-copy{max-width:850px;margin:auto}.hero .mantra{letter-spacing:1px;margin-bottom:16px}.hero .cta{margin-top:24px}.subheading{margin-top:36px;color:var(--accent);font-weight:600}.home-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.menus a{padding:8px 0;margin:0;border-bottom:2px solid transparent}.menus a[aria-current=page]{border-bottom-color:#e4c58b;color:#fff}.menus{gap:24px}nav{justify-content:space-between}.tiles a:hover{border-color:var(--accent-gold)}@media(max-width:700px){.home-tiles{grid-template-columns:1fr}.menus{gap:14px}nav{position:relative}.hero-new{padding:44px 15px}}</style>
+</head>
+<body><nav><a class="brand" href="#home">माँ आदिशक्ति <small>MOTHER DIVINE</small></a><div class="menus"><a href="#home">मुख्य पृष्ठ</a><a href="#forms">माँ के स्वरूप</a><a href="#saint">साधक रामप्रसाद सेन</a><a href="#bhajans">भजन एवं संगीत</a></div></nav><section class="page" id="home"><div class="hero hero-new"><div class="hero-copy"><p class="mantra">॥ ॐ क्रीं कालिकायै नमः ॥</p><h1>माँ ही सत्य हैं, माँ ही शक्ति हैं</h1><p>भक्ति • प्रेम • समर्पण</p><a class="cta" href="#bhajans">भजन संग्रह पढ़ें</a></div></div><h2 class="subheading">माँ के चरणों में</h2><div class="tiles home-tiles"><a href="#forms"><h3>माँ के स्वरूप</h3><p>दशमहाविद्या एवं नवदुर्गा</p></a><a href="#saint"><h3>साधक रामप्रसाद सेन</h3><p>जीवन, दर्शन और भक्ति परंपरा</p></a><a href="#bhajans"><h3>भजन एवं संगीत</h3><p>रामप्रसाद भावधारा एवं हिन्दी अनुवाद</p></a></div></section><section class="page" id="saint"><h1>साधक रामप्रसाद सेन</h1><p>अठारहवीं शताब्दी के बंगाल के शाक्त कवि रामप्रसाद सेन ने माँ काली को अपनी जननी के रूप में संबोधित किया। उनके गीतों में प्रेम, उलाहना, वैराग्य और समर्पण का भाव मिलता है।</p><div class="tiles"><article><h2>भक्ति का दर्शन</h2><p>माँ और संतान का आत्मीय संबंध, नाम-स्मरण और अहंकार का त्याग।</p></article><article><h2>गीत संग्रह</h2><p>छह हिन्दी अनुवाद भजन संग्रह में उपलब्ध हैं। मूल बंगाली पाठ की प्रामाणिक प्रतियों का सत्यापन शेष है। <a href="#bhajans">भजन पढ़ें</a></p></article></div></section><section class="page" id="forms"><h1>माँ के विभिन्न स्वरूप</h1><p>दशमहाविद्या की शाक्त परंपरा।</p><div class="tiles"><article><h2>काली</h2><p>काल और परिवर्तन</p></article><article><h2>तारा</h2><p>करुणा और तारिणी</p></article><article><h2>त्रिपुर सुंदरी</h2><p>सौंदर्य और चेतना</p></article><article><h2>भुवनेश्वरी</h2><p>विश्व की अधिष्ठात्री</p></article><article><h2>भैरवी</h2><p>तप और शक्ति</p></article><article><h2>छिन्नमस्ता</h2><p>आत्मत्याग</p></article><article><h2>धूमावती</h2><p>वैराग्य</p></article><article><h2>बगलामुखी</h2><p>स्तंभन</p></article><article><h2>मातंगी</h2><p>वाणी और कला</p></article><article><h2>कमला</h2><p>समृद्धि</p></article></div><h2 class="subheading">नवदुर्गा</h2><div class="tiles"><article><h2>शैलपुत्री</h2><p>पर्वतराज की पुत्री</p></article><article><h2>ब्रह्मचारिणी</h2><p>तप और साधना</p></article><article><h2>चंद्रघंटा</h2><p>साहस और शांति</p></article><article><h2>कूष्मांडा</h2><p>सृष्टि की ऊर्जा</p></article><article><h2>स्कंदमाता</h2><p>मातृत्व</p></article><article><h2>कात्यायनी</h2><p>शक्ति</p></article><article><h2>कालरात्रि</h2><p>अंधकार का नाश</p></article><article><h2>महागौरी</h2><p>पवित्रता</p></article><article><h2>सिद्धिदात्री</h2><p>सिद्धि</p></article></div></section>
+<main id="bhajans"><h1>भजन एवं संगीत</h1><section class="controls-bar">
+<div class="controls-inner">
+<input aria-label="भजन खोजें" class="search-box" id="searchInput" oninput="filterBhajans()" placeholder="भजन खोजें (जैसे: श्यामा, तारा, नैया, कृषिकाज)..." type="text"/>
+<div class="filter-buttons">
+<button class="filter-btn active" onclick="setCategory('all', this)">सभी (16)</button>
+<button class="filter-btn" onclick="setCategory('ramprasad', this)">रामप्रसाद अनुवाद (6)</button>
+<button class="filter-btn" onclick="setCategory('original', this)">रामप्रसाद भावधारा (10)</button>
+<button class="filter-btn" onclick="setCategory('fav',this)">पसंदीदा</button></div>
+<div class="utility-buttons">
+<button aria-label="Decrease font size" onclick="changeFont(-2)">A-</button>
+<button aria-label="Increase font size" onclick="changeFont(2)">A+</button>
+<button aria-label="Toggle dark mode" onclick="toggleTheme(this)">🌙</button>
+</div>
+</div>
+</section><p>रामप्रसाद सेन के नाम से संकलित अनुवाद एवं AI-सहायित हिन्दी रचनाएँ।</p>
+<div class="count-info" id="countInfo">कुल 16 भजन प्रदर्शित हो रहे हैं</div>
+<article class="bhajan-card" data-cat="ramprasad" id="song-1"><button aria-pressed="false" class="fav" onclick="favorite(1,this)">♡ पसंदीदा</button>
+<span class="badge ramprasad">रामप्रसाद से संबद्ध • अनुवाद (सत्यापन शेष)</span>
+<h2 class="bhajan-title">१. मन रे कृषिकाज जानो ना (Mon Re Krishikaj Jano Na)</h2>
+<div class="bhajan-subtitle">साधक रामप्रसाद सेन के मूल बंगाली भजन का हिन्दी अनुवाद</div>
+<div class="lyrics">अरे मन! तू खेती करना नहीं जानता।
+यह मानव-जीवन रूपी उपजाऊ ज़मीन यूं ही बंजर पड़ी रही; यदि इसकी खेती की होती, तो इसमें सोना उपजता।
+
+इस खेत के चारों ओर 'काली नाम' की बाड़ (घेरा) लगा दे, तब फसल बर्बाद नहीं होगी।
+वह खुले केशों वाली (माँ काली) की मज़बूत बाड़ है, उसके पास यमराज भी नहीं फटक सकता।
+
+गुरु ने तो (नाम-मंत्र का) बीज बो दिया है, अब तू उसमें भक्ति का जल सींच।
+हे मन, यदि तू अकेले यह काम न कर पाए, तो रामप्रसाद को अपने साथ ले ले।</div>
+<div class="note"><strong>भावार्थ:</strong> मानव जीवन रूपी उपजाऊ भूमि पर गुरु-मंत्र का बीज बोकर और काली नाम की बाड़ लगाकर भक्ति की फसल उगाने का उपदेश।</div>
+</article>
+<article class="bhajan-card" data-cat="ramprasad" id="song-2"><button aria-pressed="false" class="fav" onclick="favorite(2,this)">♡ पसंदीदा</button>
+<span class="badge ramprasad">रामप्रसाद से संबद्ध • अनुवाद (सत्यापन शेष)</span>
+<h2 class="bhajan-title">२. डूब दे रे मन काली बोले (Dub De Re Mon Kali Bole)</h2>
+<div class="bhajan-subtitle">साधक रामप्रसाद सेन के मूल बंगाली भजन का हिन्दी अनुवाद</div>
+<div class="lyrics">अरे मन, 'काली-काली' कहकर हृदय रूपी रत्नाकर (सागर) के अथाह जल में डुबकी लगा दे।
+यदि दो-चार डुबकी लगाने से रत्न न मिले, तो निराश मत हो—यह सागर कभी खाली नहीं होता।
+
+तू प्राणायाम (दम) के बल से एक ही डुबकी में कुंडलिनी शक्ति के तट तक पहुँच जा।
+इस सागर में काम-क्रोध आदि छह मगरमच्छ (षडरिपु) हैं, जो शिकार के लोभ में सदा घूमते रहते हैं।
+
+तू अपने शरीर पर 'विवेक' रूपी हल्दी मलकर जा—उसकी गंध पाकर वे तुझे छू भी नहीं पाएंगे।</div>
+<div class="note"><strong>भावार्थ:</strong> हृदय रूपी समुद्र में ध्यान की गहरी डुबकी लगाने और विवेक के कवच से छह विकारों से बचने का संदेश।</div>
+</article>
+<article class="bhajan-card" data-cat="ramprasad" id="song-3"><button aria-pressed="false" class="fav" onclick="favorite(3,this)">♡ पसंदीदा</button>
+<span class="badge ramprasad">रामप्रसाद से संबद्ध • अनुवाद (सत्यापन शेष)</span>
+<h2 class="bhajan-title">३. माँ आमाय घुराबे कतो (Maa Amay Ghurabe Koto)</h2>
+<div class="bhajan-subtitle">साधक रामप्रसाद सेन के मूल बंगाली भजन का हिन्दी अनुवाद</div>
+<div class="lyrics">हे माँ, मुझे और कितना घुमाएगी?
+कोल्हू के आँख-ढके बैल की तरह (जो आँखों पर पट्टी बँधी होने के कारण दिन भर एक ही जगह गोल-गोल घूमता रहता है)।
+
+तूने मुझे संसार रूपी खंभे से बाँधकर लगातार चक्कर लगवाया है।
+मैंने ऐसा कौन-सा अपराध किया था, जो तूने मुझे इन छह विकारों (कोल्हू के मालिकों) के अधीन कर दिया?
+
+माँ, संसार में कुपुत्र तो बहुत हो जाते हैं, पर माता कभी 'कुमाता' नहीं होती।
+रामप्रसाद की बस यही आशा है कि अंत समय में वह तेरे चरणों में ही पड़ा रहे।</div>
+<div class="note"><strong>भावार्थ:</strong> अज्ञान की पट्टी हटाकर संसार के बार-बार जन्म-मरण के चक्र से मुक्त करने की करुण प्रार्थना।</div>
+</article>
+<article class="bhajan-card" data-cat="ramprasad" id="song-4"><button aria-pressed="false" class="fav" onclick="favorite(4,this)">♡ पसंदीदा</button>
+<span class="badge ramprasad">रामप्रसाद से संबद्ध • अनुवाद (सत्यापन शेष)</span>
+<h2 class="bhajan-title">४. एमन दिन कि हबे माँ तारा (Emon Din Ki Hobe Ma Tara)</h2>
+<div class="bhajan-subtitle">साधक रामप्रसाद सेन के मूल बंगाली भजन का हिन्दी अनुवाद</div>
+<div class="lyrics">हे माँ तारा! क्या कभी ऐसा दिन भी आएगा,
+जब 'तारा-तारा' कहते ही मेरी आँखों से अश्रुधारा बह निकलेगी?
+
+उस दिन मेरे हृदय का कमल खिल उठेगा, और मन का सारा अँधेरा मिट जाएगा।
+तब मैं धरती पर लोटकर, 'तारा-तारा' पुकारते हुए प्रेम में विभोर हो जाऊँगा।
+मैं सारे भेदभाव त्याग दूँगा, और मेरे मन की सारी पीड़ा समाप्त हो जाएगी।
+
+अरे, सैकड़ों वेद भी यही घोषणा करते हैं कि मेरी माँ निराकार और अनंत हैं।
+श्रीरामप्रसाद पुकार कर कहता है—माँ तो घट-घट (हर प्राणी) में विराजमान हैं।
+अरे अंधी आँखों! अपनी माँ को देख—वे तो अंधकार के भीतर छिपी हुई, अंधकार को हरने वाली ज्योति हैं।</div>
+<div class="note"><strong>भावार्थ:</strong> सच्चे प्रेम और अश्रुपात के साथ हृदय-कमल के खिलने तथा हर प्राणी में माँ के दर्शन की तीव्र लालसा।</div>
+</article>
+<article class="bhajan-card" data-cat="ramprasad" id="song-5"><button aria-pressed="false" class="fav" onclick="favorite(5,this)">♡ पसंदीदा</button>
+<span class="badge ramprasad">रामप्रसाद से संबद्ध • अनुवाद (सत्यापन शेष)</span>
+<h2 class="bhajan-title">५. सकलि तोमारि इच्छा (Sokoli Tomari Ichha)</h2>
+<div class="bhajan-subtitle">साधक रामप्रसाद सेन के मूल बंगाली भजन का हिन्दी अनुवाद</div>
+<div class="lyrics">हे माँ! सब कुछ तेरी ही इच्छा से होता है, तू ही 'इच्छामयी तारा' है।
+अपने कर्म तू स्वयं करती है, पर लोग अज्ञान में कहते हैं—"यह मैंने किया है"।
+
+तू चाहे तो मदमस्त हाथी को कीचड़ में फँसा दे, और चाहे तो पंगु (लँगड़े) को ऊँचे पर्वत लाँघवा दे।
+तू किसी को ब्रह्मा का उच्च पद देती है, तो किसी को अधोगति (नीचे) की ओर भेज देती है।
+
+माँ! मैं तो केवल यंत्र हूँ और तू यंत्र चलाने वाली (यंत्री) है; मैं घर हूँ और तू इस घर की स्वामिनी है।
+मैं केवल रथ हूँ और तू मेरी सारथी (रथी) है—तू मुझे जिस ओर चलाती है, मैं ठीक उसी ओर चलता हूँ।</div><div class="note"><strong>भावार्थ:</strong> कर्तापन के अहंकार को त्यागकर स्वयं को केवल माँ के हाथों का यंत्र और रथ मानने की पूर्ण शरणागति।</div></article>
+<article class="bhajan-card" data-cat="ramprasad" id="song-6"><button aria-pressed="false" class="fav" onclick="favorite(6,this)">♡ पसंदीदा</button><span class="badge ramprasad">रामप्रसाद से संबद्ध • अनुवाद (सत्यापन शेष)</span><h2 class="bhajan-title">६. बल मा कि आचारे (Bol Ma Ki Achare)</h2><div class="bhajan-subtitle">साधक रामप्रसाद सेन के मूल बंगाली भजन का हिन्दी अनुवाद</div><div class="lyrics">हे माँ! तू ही बता कि मैं किस आचार-विधि से, किस मंत्र के विचार से, और किन पूजा-सामग्रियों (उपचारों) से तेरी पूजा करूँ?
+तुझे किस नाम से पुकारूँ, कौन-सा मंत्र पढ़ूँ, और किस वस्तु से तेरी प्रतिमा गढ़ूँ?
+
+मैंने पुराणों, वेदों, आगमों और तंत्रों में सुना है कि हे माँ, तू ही जीव के शरीर रूपी यंत्र में चेतन-शक्ति (चिति-शक्ति) बनकर विद्यमान है।
+हे हर-वामा (शिव की अर्धांगिनी)! बता, तू किस उद्बोधन-मंत्र से जागेगी, और मुझे वह मंत्र कौन देगा?
+
+मैं किस घट (कलश) में तेरा आवाहन करूँ? जिस घट (हृदय/सृष्टि) में तू जो कुछ घटित करती है, वही घटता है।</div><div class="note"><strong>भावार्थ:</strong> बाहरी कर्मकांड से ऊपर उठकर भीतर विद्यमान चेतन-शक्ति (चिति-शक्ति) को पहचानने का दर्शन।</div></article>
+<article class="bhajan-card" data-cat="original" id="song-7"><button aria-pressed="false" class="fav" onclick="favorite(7,this)">♡ पसंदीदा</button><span class="badge original">रामप्रसाद भावधारा • नई हिन्दी रचना</span><h2 class="bhajan-title">७. ओ मेरी श्यामा मैया, तू कैसी निठुर भई री</h2><div class="bhajan-subtitle">प्रेमपूर्ण उपालंभ (अभिमान) भजन</div><div class="lyrics">मुखड़ा:
+ओ मेरी श्यामा मैया, तू कैसी निठुर भई री,
+बच्चा तेरा रोता फिरे, तू सुध ही बिसर गई री।
+
+अंतरा १:
+माटी का यह तन दिया, और माया का जाल बिछाया,
+ममता की डोरी बाँध के, भव-सागर में भरमाया।
+अब डूब रही मेरी नैया, तू पार लगाती क्यों नहीं,
+ओ मेरी श्यामा मैया, तू कैसी निठुर भई री॥
+
+अंतरा २:
+कहते हैं सब जग वाले, तू करुणा की है सागर,
+फिर क्यों खाली रह गई, मेरे जीवन की यह गागर?
+पत्थर की मूरत बन के, अब और सताती क्यों नहीं—
+अरे! अपना ही बालक हूँ मैं, गोद उठाती क्यों नहीं॥
+
+अंतरा ३:
+माना कि मुझमें दोष हैं, मैं कपटी, मूढ़, अज्ञानी,
+पर तू तो जग की जननी है, तू है सबकी महारानी।
+कुपुत्र तो जग में होते हैं, पर माता कुमाता ना भई,
+आशा यही बस अंत में, तेरे चरणों में लग जाए लई॥</div></article>
+<article class="bhajan-card" data-cat="original" id="song-8"><button aria-pressed="false" class="fav" onclick="favorite(8,this)">♡ पसंदीदा</button><span class="badge original">रामप्रसाद भावधारा • नई हिन्दी रचना</span><h2 class="bhajan-title">८. अरे मन बांवरे, तू काली-काली बोल रे</h2><div class="bhajan-subtitle">चेतावनी भजन</div><div class="lyrics">मुखड़ा:
+अरे मन बांवरे, तू काली-काली बोल रे,
+हीरा जनम गँवा रहा, तू माटी के मोल रे॥
+
+अंतरा १:
+काया की यह कच्ची हवेली, पवन लगे ढह जाएगी,
+तेरी सारी चतुराई यह, यहीं धरी रह जाएगी।
+माया के बाज़ार में तू, फिरता क्यों डाँवाडोल रे,
+अरे मन बांवरे, तू काली-काली बोल रे॥
+
+अंतरा २:
+काम, क्रोध और लोभ-मोह ने, घर में डेरा डाला है,
+ज्ञान का दीपक बुझने को है, चारों ओर अंधियाला है।
+'काली' नाम की चाबी से तू, घट के पट को खोल रे,
+अरे मन बांवरे, तू काली-काली बोल रे॥
+
+अंतरा ३:
+जब यम के दूत आएंगे, कोई काम न आएगा,
+तेरा अपना तन भी तुझको, छोड़ के भाग जाएगा।
+श्यामा के चरणों की रज में, अपना जीवन घोल रे,
+अरे मन बांवरे, तू काली-काली बोल रे॥</div></article>
+<article class="bhajan-card" data-cat="original" id="song-9"><button aria-pressed="false" class="fav" onclick="favorite(9,this)">♡ पसंदीदा</button><span class="badge original">रामप्रसाद भावधारा • नई हिन्दी रचना</span><h2 class="bhajan-title">९. अब क्या डरना यमराज से, मेरी माँ खड़ी रखवाली है</h2><div class="bhajan-subtitle">निर्भय शरणागति भजन</div><div class="lyrics">मुखड़ा:
+अब क्या डरना यमराज से, मेरी माँ खड़ी रखवाली है,
+जिसके सिर पर हाथ हो उसका, वो तो महाकाली है॥
+
+अंतरा १:
+दुनिया कहती काल भयंकर, सब कुछ निगल वो जाता है,
+पर मेरे घर तो काल का स्वामी, खुद डमरू बजाता है।
+भोलेनाथ की अर्धांगिनी, मेरी करती प्रतिपाली है,
+अब क्या डरना यमराज से, मेरी माँ खड़ी रखवाली है॥
+
+अंतरा २:
+नहीं चाहिए स्वर्ग का वैभव, नहीं मुक्ति की चाह मुझे,
+बस हर जनम में मिलती रहे, तेरे चरणों की राह मुझे।
+मुंडमाल धारिणी मैया, तू ही मेरी दिवाली है,
+अब क्या डरना यमराज से, मेरी माँ खड़ी रखवाली है॥
+
+अंतरा ३:
+अंत समय जब प्राण तजूं, मुख पे 'श्यामा' नाम रहे,
+गंगा की लहरों के संग, तेरा ही बस ध्यान रहे।
+तेरी भक्ति के रंग में रंगी, जीवन की हर डाली है,
+अब क्या डरना यमराज से, मेरी माँ खड़ी रखवाली है॥</div></article>
+<article class="bhajan-card" data-cat="original" id="song-10"><button aria-pressed="false" class="fav" onclick="favorite(10,this)">♡ पसंदीदा</button><span class="badge original">रामप्रसाद भावधारा • नई हिन्दी रचना</span><h2 class="bhajan-title">१०. आज तोहे खा जाऊँगा मैया, या तो खुद ही खा जा री</h2><div class="bhajan-subtitle">प्रेम-विद्रोह एवं अद्वैत मिलन भजन</div><div class="lyrics">मुखड़ा:
+आज तोहे खा जाऊँगा मैया, या तो खुद ही खा जा री,
+बहुत सताया तूने मुझको, अब खेल ख़तम कर जा री॥
+
+अंतरा १:
+तूने मेरे जन्म-जन्म के, सारे सुख-चैन चुराए हैं,
+मेरी आँखों के आँसू पीकर, अपने अधर सजाए हैं।
+अबकी बार जो हाथ लगी तू, ज्ञान की आग जलाऊँगा,
+माया-ममता भस्म करूँगा, तुझमें ही मिल जाऊँगा॥
+
+अंतरा २:
+चाहे तू खप्पर लेकर आ, चाहे खड्ग उठा ले री,
+इस पागल बेटे के आगे, तेरी एक न चाले री।
+या तो माँ और बेटे का यह, झूठा भेद मिटा दे तू,
+वरना मेरे हृदय-कंदरा में, चुपके से समा जा तू॥
+
+अंतरा ३:
+दुनिया कहे कि बांवरा हो गया, काली-काली गाता है,
+पर तुझको अपना बना लिया तो, फिर किस बात का नाता है?
+एक ही थाली में बैठ के अब, हम दोनों मिल जाएंगे,
+तू मुझमें और मैं तुझमें, एक रूप हो जाएंगे॥</div></article>
+<article class="bhajan-card" data-cat="original" id="song-11"><button aria-pressed="false" class="fav" onclick="favorite(11,this)">♡ पसंदीदा</button><span class="badge original">रामप्रसाद भावधारा • नई हिन्दी रचना</span><h2 class="bhajan-title">११. क्या करना राज-ख़ज़ाने का, जब नाम तेरा अनमोल मिला</h2><div class="bhajan-subtitle">वैराग्य और संतोष भजन</div><div class="lyrics">मुखड़ा:
+क्या करना राज-ख़ज़ाने का, जब नाम तेरा अनमोल मिला,
+मिट्टी के महलों को छोड़ूँ, तेरी गोद का जो हिंडोल मिला॥
+
+अंतरा १:
+राजाओं के दरबारों में, बस झूठी शान-ओ-शौकत है,
+तेरे चरणों की धूल मिले, बस यही मेरी तो दौलत है।
+सोने-चाँदी के ढेर लगें, पर मन को चैन न आता है,
+एक 'श्यामा' नाम की मस्ती में, यह जीवन तर जाता है॥
+
+अंतरा २:
+टूटी-फूटी झोपड़ी मेरी, और टूटी मेरी बाड़ सही,
+तू खुद आकर बाँध दे इसको, इतनी तो तेरी आड़ सही।
+गंगा की लहरों में बैठूँ, और तेरी ही बस बात करूँ,
+दिन-रात तेरे ही गुण गाऊँ, हर साँस तेरी सौगात करूँ॥
+
+अंतरा ३:
+जब तक तन में प्राण रहें, बस तेरी ही तस्वीर रहे,
+हाथों की इन रेखाओं में, तेरे नाम की ही तक़दीर रहे।
+ना स्वर्ग की कोई इच्छा है, ना मोक्ष का कोई मोल रहा,
+तेरा बालक बन के जी लूँ मैं, बस यही अंतिम बोल रहा॥</div></article>
+<article class="bhajan-card" data-cat="original" id="song-12"><button aria-pressed="false" class="fav" onclick="favorite(12,this)">♡ पसंदीदा</button><span class="badge original">रामप्रसाद भावधारा • नई हिन्दी रचना</span><h2 class="bhajan-title">१२. तेरी अजब निराली माया, कोई भेद न तेरा पाया</h2><div class="bhajan-subtitle">माँ काली के स्वरूप का ध्यान</div><div class="lyrics">मुखड़ा:
+तेरी अजब निराली माया, कोई भेद न तेरा पाया,
+कराल रूप धर के भी तूने, जग को गले लगाया॥
+
+अंतरा १:
+काले मेघों सी काया तेरी, बिखरे केश सुहाते हैं,
+गले में मुंडों की माला देख, अज्ञानी घबराते हैं।
+पर भक्तों को इन नयनों में, करुणा का सागर दिखता है,
+तेरी लाल जीभ की लज्जा में, ममता का अंबर झुकता है॥
+
+अंतरा २:
+एक हाथ में खड्ग लिया है, दूजे में वरदान दिया,
+तीजे से अभय दान देकर, भक्तों का कल्याण किया।
+शिव की छाती पर पाँव धरे, तू तांडव नृत्य रचाती है,
+संहार और सृजन दोनों का, अद्भुत खेल दिखाती है॥
+
+अंतरा ३:
+जो तुझको भयानक कहते हैं, वो तेरा मर्म न जान सके,
+माँ के कोमल हृदय को वो, पत्थर समझ न पहचान सके।
+मैं तो तेरा ही बालक हूँ, मुझे कैसा डर, कैसी शंका?
+तेरे चरणों की छाया में, बजता है आनंद का डंका॥</div></article>
+<article class="bhajan-card" data-cat="original" id="song-13"><button aria-pressed="false" class="fav" onclick="favorite(13,this)">♡ पसंदीदा</button><span class="badge original">रामप्रसाद भावधारा • नई हिन्दी रचना</span><h2 class="bhajan-title">१३. भव-सागर से पार लगा दे, श्यामा नाम की नैया है</h2><div class="bhajan-subtitle">काली नाम की नैया भजन</div><div class="lyrics">मुखड़ा:
+भव-सागर से पार लगा दे, श्यामा नाम की नैया है,
+मझधार में डोल रही किश्ती, तू ही एक खिवैया है॥
+
+अंतरा १:
+मोह-ममता की आँधी चलती, लहरें उठतीं भारी हैं,
+सिर पर पापों की गठरी है, साँसें भी अब हारी हैं।
+नहीं पास में कौड़ी कोई, क्या दूँ तुझे उतराई मैं?
+तेरे नाम का आसरा लेकर, नाव किनारे लाई मैं॥
+
+अंतरा २:
+मन का माँझी भटक गया है, पतवार हाथ से छूट गई,
+झूठे रिश्तों की डोरी भी, बीच सफ़र में टूट गई।
+अब तो पतवार संभाल ले मैया, डूब न जाए लाज तेरी,
+भव-बंधन से मुक्त करे बस, एक कृपा की आवाज़ तेरी॥
+
+अंतरा ३:
+जिसने 'काली-काली' रट के, इस नैया में पाँव धरा,
+काल-चक्र के भय से छूटा, उसका जीवन सफ़ल हुआ।
+अब तो उस पार उतार दे मैया, जहाँ तेरा ही धाम रहे,
+अंत समय तक इस रसना पर, बस तेरा ही नाम रहे॥</div></article>
+<article class="bhajan-card" data-cat="original" id="song-14"><button aria-pressed="false" class="fav" onclick="favorite(14,this)">♡ पसंदीदा</button><span class="badge original">रामप्रसाद भावधारा • नई हिन्दी रचना</span><h2 class="bhajan-title">१४. क्यों रूठी बैठी है मैया, ज़रा मुख से तो कुछ बोल री</h2><div class="bhajan-subtitle">मैया और भक्त का संवाद (प्रश्नोत्तर भजन)</div><div class="lyrics">मुखड़ा:
+क्यों रूठी बैठी है मैया, ज़रा मुख से तो कुछ बोल री,
+तेरे द्वार पे खड़ा भिखारी, अब करुणा के पट खोल री॥
+
+अंतरा १ (भक्त):
+मैंने तेरी पूजा की ना, ना कोई जप-तप साध सका,
+दुनिया के झूठे धंधों में, जीवन अपना बाँध रखा।
+पर तू तो सबकी जननी है, फिर मुझसे क्यों अनजान बनी?
+क्या तेरे ममता-सागर में, मेरे हिस्से की बूँद थमी?
+
+अंतरा २ (माँ काली का उत्तर):
+अरे पगले! तूने खोजा मुझको, पत्थर और मीनारों में,
+मैं तो हर पल साथ खड़ी थी, तेरी ही पुकारों में।
+जब-जब तूने 'माँ' कहकर के, आँखों से आँसू ढलकाए,
+तेरे हर आँसू को पीकर, मैंने ही तेरे कष्ट मिटाए॥
+
+अंतरा ३ (भक्त का समर्पण):
+धन्य हुई यह जीवन-नैया, जो तेरी वाणी सुन पाई,
+सारे भ्रम के बादल छँट गए, ज्ञान की निर्मल धूप आई।
+अब ना कोई शिकायत मैया, ना कोई बाकी अरमान रहा,
+तेरे चरणों की धूल मिली तो, सारा जग भगवान हुआ॥</div></article>
+<article class="bhajan-card" data-cat="original" id="song-15"><button aria-pressed="false" class="fav" onclick="favorite(15,this)">♡ पसंदीदा</button><span class="badge original">रामप्रसाद भावधारा • नई हिन्दी रचना</span><h2 class="bhajan-title">१५. आज निशीथ की रात सुहानी, घर मेरे महाकाली आई</h2><div class="bhajan-subtitle">काली पूजा एवं विसर्जन भाव भजन</div><div class="lyrics">मुखड़ा:
+आज निशीथ की रात सुहानी, घर मेरे महाकाली आई,
+दीपक जलते अंतर्मन में, अमावस भी पूनम बन छाई॥
+
+अंतरा १:
+ना मेरे पास धूप-दीप है, ना छप्पन भोग सजाए हैं,
+अश्रु-जल से चरण पखारे, भावों के पुष्प चढ़ाए हैं।
+रक्त-जवा का फूल बना है, मेरा यह अनुरागी मन,
+तेरे चरणों में अर्पित है, मेरी साँसों का हर स्पंदन॥
+
+अंतरा २:
+सारी रात तेरा गुण गाऊँ, नाम-सुधा में डूब चलूँ,
+तेरी भक्ति की मदिरा पीकर, हर बंधन से मुक्त रहूँ।
+जब भोर भई विसर्जन की, तो गंगा-जल में उतर चलूँ,
+मूरत तो जल में समा गई, पर तुझको हृदय में रख चलूँ॥
+
+अंतरा ३:
+माटी की मूरत बह जाए, पर तू तो अजर-अमर मैया,
+मेरे घट के भीतर बस जा, बन के जीवन की खिवैया।
+जब अंतिम साँस विदा मांगे, तेरी ही गोद का साथ मिले,
+गंगा की लहरों के संग ही, तेरे चरणों का वास मिले॥</div></article>
+<article class="bhajan-card" data-cat="original" id="song-16"><button aria-pressed="false" class="fav" onclick="favorite(16,this)">♡ पसंदीदा</button><span class="badge original">रामप्रसाद भावधारा • नई हिन्दी रचना</span><h2 class="bhajan-title">१६. रख ले चरणों का भण्डारी, ओ मेरी श्यामा महारानी</h2><div class="bhajan-subtitle">चरण-सेवा एवं समर्पण भजन</div><div class="lyrics">मुखड़ा:
+रख ले चरणों का भण्डारी, ओ मेरी श्यामा महारानी,
+नहीं चाहिए राज-ख़ज़ाना, बस नाम रहे तेरा ज़ुबानी॥
+
+अंतरा १:
+बड़े-बड़े धनी और सेठ यहाँ, माया का बोझ उठाते हैं,
+तेरे नाम की पूँजी छोड़ के, खाली हाथ ही जाते हैं।
+मुझको बना ले तू चौकीदार, तेरे चरणों का पहरेदार—
+जिसमें न कोई लोभ-कपट हो, बस भक्ति की ही हो दरकार॥
+
+अंतरा २:
+मन के खोटे सिक्कों को अब, तेरी टकसाल में ढाल दिया,
+चिंता की भारी गठरी को, तेरे चरणों में डाल दिया।
+अब तू जाने और तेरा काम, मैं तो जपता हूँ तेरा नाम—
+क्या डरना फिर यमराज से, जब तूने थाम लिया है हाथ॥
+
+अंतरा ३:
+सुख दे या फिर दुख दे मैया, दोनों तेरी सौगात सही,
+तेरे दर से जो भी मिल जाए, मेरे लिए तो वही सही।
+बस एक ही अर्ज़ी सुन ले माँ, जब अंत समय की घड़ी आए—
+तेरी गोद का सिरहाना हो, और 'काली-काली' प्राण जाए॥</div></article>
+<p class="count-info">अनुवाद एवं रचनाएँ पूर्व वार्तालाप से संकलित हैं; ऐतिहासिक स्रोतों से पुष्टि शेष है।</p><p class="note">संगीत: अधिकृत ऑडियो रिकॉर्डिंग अभी उपलब्ध नहीं हैं।</p></main><footer>जय माँ काली • साधक रामप्रसाद सेन की भक्ति परंपरा को समर्पित</footer><script>
+let activeCategory='all', fontSize=18;
+function setCategory(cat,btn){activeCategory=cat;document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',b===btn)});filterBhajans()}
+function filterBhajans(){const q=document.getElementById('searchInput').value.trim().normalize('NFC').toLowerCase();let n=0;document.querySelectorAll('.bhajan-card').forEach(c=>{const show=(activeCategory==='all'||c.dataset.cat===activeCategory||(activeCategory==='fav'&&favs.includes(Number(c.id.split('-')[1]))))&&c.textContent.normalize('NFC').toLowerCase().includes(q);c.classList.toggle('hidden',!show);if(show)n++});document.getElementById('countInfo').textContent=n?'कुल '+n+' भजन प्रदर्शित हो रहे हैं':'कोई भजन नहीं मिला';}
+function changeFont(d){fontSize=Math.min(32,Math.max(14,fontSize+d));document.documentElement.style.setProperty('--font-size-base',fontSize+'px')}
+function toggleTheme(btn){const dark=document.body.classList.toggle('dark-mode');btn.textContent=dark?'☀️':'🌙';btn.setAttribute('aria-pressed',dark)}
+
+let favs=[];try{favs=JSON.parse(localStorage.getItem('mother-favs')||'[]')}catch(e){};function favorite(i,b){favs=favs.includes(i)?favs.filter(x=>x!==i):[...favs,i];try{localStorage.setItem('mother-favs',JSON.stringify(favs))}catch(e){};paint();filterBhajans()}function paint(){document.querySelectorAll('.fav').forEach((b,i)=>{let on=favs.includes(i+1);b.textContent=on?'♥ पसंदीदा':'♡ पसंदीदा';b.setAttribute('aria-pressed',on)})}paint();function route(){let id=location.hash.slice(1)||'home';if(!['home','forms','saint','bhajans'].includes(id))id='home';document.querySelectorAll('.menus a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.querySelectorAll('.page,main').forEach(e=>e.hidden=e.id!==id);window.scrollTo(0,0)}window.addEventListener('hashchange',route);route();</script></body></html>
